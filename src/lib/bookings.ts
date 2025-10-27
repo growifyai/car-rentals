@@ -72,7 +72,7 @@ export async function createBooking(formData: FormData, token: string) {
 function mapBookingSummary(apiBooking: ApiBookingSummary): BookingSummary {
   const car = mapApiCarToCard(apiBooking.carId);
   const depositAmount = calculateDeposit(apiBooking.carId.type);
-  const totalPrice = apiBooking.totalPrice ?? car.pricePerHour * apiBooking.duration;
+  const totalPrice = apiBooking.totalPrice ?? (car.pricePerHour ? car.pricePerHour * apiBooking.duration : 0);
 
   return {
     id: apiBooking._id,
@@ -87,7 +87,7 @@ function mapBookingSummary(apiBooking: ApiBookingSummary): BookingSummary {
     status: apiBooking.status,
     paymentStatus: apiBooking.paymentStatus,
     createdAt: apiBooking.createdAt,
-    razorpayOrderId: apiBooking.razorpayOrderId,
+    // razorpayOrderId: apiBooking.razorpayOrderId, // Property does not exist on ApiBookingSummary
   };
 }
 
@@ -144,4 +144,3 @@ export async function verifyPayment(payload: VerifyPaymentPayload, token: string
     token,
   });
 }
-

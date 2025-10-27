@@ -29,7 +29,7 @@ export async function apiFetch<TResponse>(path: string, options: FetchOptions = 
     requestHeaders.set("Authorization", `Bearer ${token}`);
   }
 
-  let body: BodyInit | undefined = rest.body;
+  let body: BodyInit | undefined = rest.body ?? undefined;
   let finalIsFormData = isFormData;
 
   if (json !== undefined) {
